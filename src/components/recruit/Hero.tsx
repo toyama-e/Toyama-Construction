@@ -16,11 +16,10 @@ export default function Hero() {
             </span>
           </div>
 
-          <h1 className="mt-6 text-[2rem] font-bold leading-[1.35] tracking-tight md:mt-8 md:text-5xl">
-            <span className="mb-2 block text-base text-sub md:text-xl">新潟県三条市の求人</span>
-            <span className="inline-block">{RECRUITMENT.jobTitle}</span>
-            <span className="inline-block text-[0.75em]">（{RECRUITMENT.employmentType}）</span>
+          <h1 className="mt-6 text-balance text-[2rem] font-bold leading-[1.35] tracking-tight md:mt-8 md:text-5xl">
+            {RECRUITMENT.jobTitle}を募集しています
           </h1>
+          <p className="mt-2 text-base font-bold text-sub">{RECRUITMENT.employmentType}募集</p>
 
           <p className="mt-4 text-sm leading-relaxed text-gray-700 md:mt-6 md:text-lg">
             未経験から始めて、地元で手に職を。
