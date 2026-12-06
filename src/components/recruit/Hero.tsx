@@ -16,11 +16,10 @@ export default function Hero() {
             </span>
           </div>
 
-          <h1 className="mt-7 text-[2.2rem] font-bold leading-[1.35] tracking-tight md:mt-10 md:text-6xl">
-            手を動かす人が、
-            <br />
-            これから強い。
+          <h1 className="mt-6 text-balance text-[2rem] font-bold leading-[1.35] tracking-tight md:mt-8 md:text-5xl">
+            {RECRUITMENT.jobTitle}を募集しています
           </h1>
+          <p className="mt-2 text-base font-bold text-sub">{RECRUITMENT.employmentType}募集</p>
 
           <p className="mt-4 text-sm leading-relaxed text-gray-700 md:mt-6 md:text-lg">
             未経験から始めて、地元で手に職を。

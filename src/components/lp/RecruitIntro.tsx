@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { RECRUITMENT } from "@/constants/recruitment";
 
 export default function RecruitIntro() {
   return (
@@ -37,6 +38,8 @@ export default function RecruitIntro() {
               募集しています
             </h2>
             <p className="mt-7 text-base leading-[2] text-sub">
+              {RECRUITMENT.jobTitle}（{RECRUITMENT.employmentType}）を募集しています。
+              <br />
               未経験から、地元で手に職を。
               <br />
               小さな会社だからこそ、一人ひとり丁寧に向き合います。
@@ -45,7 +48,7 @@ export default function RecruitIntro() {
               href="/recruit"
               className="mt-7 inline-flex min-h-12 w-64 items-center justify-between border border-navy px-6 font-bold text-navy transition-colors hover:bg-navy hover:text-white"
             >
-              採用情報を見る
+              {RECRUITMENT.jobTitle}の求人を見る
               <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -53,6 +56,8 @@ export default function RecruitIntro() {
 
         <div className="px-5 pt-7 md:max-w-3xl md:px-0 md:pt-9 xl:hidden">
           <p className="text-base leading-[2] text-white/75">
+            {RECRUITMENT.jobTitle}（{RECRUITMENT.employmentType}）を募集しています。
+            <br className="md:hidden" />
             未経験から、地元で手に職を。
             <br className="md:hidden" />
             小さな会社だからこそ、
@@ -63,7 +68,7 @@ export default function RecruitIntro() {
             href="/recruit"
             className="mt-6 inline-flex min-h-12 w-full items-center justify-between border border-white/70 px-5 font-bold text-white transition-colors hover:bg-white hover:text-navy md:w-64 md:px-6"
           >
-            採用情報を見る
+            {RECRUITMENT.jobTitle}の求人を見る
             <span aria-hidden="true">→</span>
           </a>
         </div>

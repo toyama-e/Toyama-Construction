@@ -42,9 +42,8 @@ export default function JobSpec() {
           Job Details
         </p>
         <h2 className="mt-3 text-[1.7rem] font-bold leading-snug tracking-tight text-black md:text-5xl">
-          現場スタッフ
-          <br className="min-[360px]:hidden" />
-          （正社員）
+          {RECRUITMENT.jobTitle}
+          <br className="min-[360px]:hidden" />（{RECRUITMENT.employmentType}）
           <br className="md:hidden" />
           募集要項
         </h2>

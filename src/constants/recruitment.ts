@@ -7,6 +7,8 @@ export type RecruitmentSpec = {
 };
 
 export const RECRUITMENT = {
+  jobTitle: "土木作業員",
+  employmentType: "正社員",
   summary: [
     { label: "給与", value: "月給20万円〜" },
     { label: "勤務地", value: "新潟県央地区" },
