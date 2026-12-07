@@ -66,7 +66,8 @@ npm run build
 
 - ビルドが失敗した場合は、Cloudflare PagesのDeploymentsでログを確認し、公開サイトに正常な版が配信されているかを確認します。
 - 公開済みの版でページが開かない、応募・相談の窓口が使えないなどの問題が出た場合は、Cloudflareダッシュボードの **Workers & Pages → 対象のPagesプロジェクト → Deployments** を開きます。正常だったProductionデプロイの三点メニューで **Rollback to this deployment** を選び、対象を確認して反映します。手順は[Cloudflare Pages公式ドキュメント](https://developers.cloudflare.com/pages/configuration/rollbacks/)を参照してください。
-- 復旧後は上の「本番公開後の確認」を再度行い、戻したデプロイと結果を記録します。GitHubの `main` には元の変更が残るため、原因を修正してから再公開します。
+- 切り戻し後は、Cloudflare PagesのDeploymentsで、切り戻し先として選んだデプロイがProductionで配信中になり、そのコミットが選んだ版と一致することを確認します。次に「本番公開後の確認」の手順2に沿って、4ページの表示と応募・工事相談の導線を再確認します。
+- 切り戻した日時、デプロイ、コミット、端末・ブラウザ、確認結果を対象のIssueまたはPRに記録します。GitHubの `main` には元の変更が残るため、原因を修正してから再公開します。
 
 ## 将来検討
 
