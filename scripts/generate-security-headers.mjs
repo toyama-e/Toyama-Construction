@@ -3,6 +3,15 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
+// Next 16.5 splits Flight data into many adjacent scripts. Keep their order
+// while reducing the number of hashes required by the Pages CSP line.
+export function groupFlightScripts(html) {
+  return html.replace(
+    /(?:<script>self\.__next_f\.push\(\[[^<]*?\]\)<\/script>){2,}/g,
+    (group) => group.replaceAll("</script><script>", ";")
+  );
+}
+
 export function inlineScriptHashes(html) {
   return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
     .filter(([, attrs]) => !/\bsrc\s*=/i.test(attrs))
@@ -59,7 +68,12 @@ export async function generateHeaders(outputDirectory, mode = "enforce") {
   const files = await htmlFiles(outputDirectory);
   if (files.length === 0) throw new Error("No exported HTML files found; cannot generate CSP.");
   const hashes = (
-    await Promise.all(files.map(async (file) => inlineScriptHashes(await readFile(file, "utf8"))))
+    await Promise.all(files.map(async (file) => {
+      const original = await readFile(file, "utf8");
+      const html = groupFlightScripts(original);
+      if (html !== original) await writeFile(file, html);
+      return inlineScriptHashes(html);
+    }))
   ).flat();
   if (hashes.length === 0)
     throw new Error("No inline scripts found; review the exported HTML before deploying.");

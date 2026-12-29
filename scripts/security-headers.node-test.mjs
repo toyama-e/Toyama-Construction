@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
 import {
+  groupFlightScripts,
   inlineScriptHashes,
   createHeaders,
   generateHeaders,
@@ -81,4 +82,18 @@ test("external GA bootstrap initializes the configured ID without inline executi
   const disabled = {};
   runInNewContext(source, { window: disabled, document: { currentScript: null } });
   assert.equal(disabled.gtag, undefined);
+});
+
+test("groups only adjacent Flight scripts and preserves their payloads in order", () => {
+  const first = 'self.__next_f.push([1,"日本語"])';
+  const second = 'self.__next_f.push([1,"next"])';
+  const other = '<script src="/main.js"></script>';
+  const pair = `<script>${first}</script><script>${second}</script>`;
+  const grouped = groupFlightScripts(pair + other + pair);
+  const expected = `<script>${first};${second}</script>`;
+  assert.equal(grouped, expected + other + expected);
+  assert.equal(groupFlightScripts(grouped), grouped);
+  const self = { __next_f: [] };
+  runInNewContext(grouped.slice(8, grouped.indexOf("</script>")), { self });
+  assert.deepEqual(structuredClone(self.__next_f), [[1, "日本語"], [1, "next"]]);
 });
