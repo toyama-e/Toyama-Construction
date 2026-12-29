@@ -29,6 +29,14 @@ GA4は広告機能なしの公式CSP指針に合わせ、Google tag、Google Ana
 
 Cloudflare Pagesの`_headers`は1行2,000文字までで、同名ヘッダーの重複はカンマ結合される。共通ルールにCSPを1つだけ生成し、行長が上限を超えた場合はビルドを失敗させる。ページ増加等で上限に近づいたら、ページ別ポリシーへの分割などを検討し、`unsafe-inline`で回避しない。Cloudflare側のHTML・インラインscript改変機能を追加するときも、配信後HTMLとハッシュの一致を再検証する。
 
+### Next.js更新時の確認
+
+Next.js 16.5では、ページの初期表示に使うFlightデータが複数のインラインスクリプトに分かれ、CSPのハッシュ数が増えた。`scripts/generate-security-headers.mjs`の`groupFlightScripts()`は、属性のない`<script>self.__next_f.push([...])</script>`が隙間なく連続する場合に、呼び出し順を保って結合する。`generateHeaders()`は結合したHTMLを保存し、保存後の内容に対応するハッシュを生成する。
+
+1. 更新後は`npm run test:security-headers`と`npm run build`を実行する。テスト用HTMLは固定なので、実際の出力形式が変わってもテストだけでは検出できない場合がある。
+2. `wc -L out/_headers`で最長行を確認する。行長が急増した場合や2,000文字を超えてビルドが失敗した場合は、`out/*.html`でタグの属性、タグ間の空白、呼び出し形式を調べる。形式が変わった場合は実際の出力例を回帰テストに追加し、結合条件を見直す。
+3. 下記のCloudflare Preview用コマンドで配信HTMLとCSPを照合し、ブラウザでメニュー操作とページ遷移を確認する。
+
 ## 検証と段階導入
 
 ```bash

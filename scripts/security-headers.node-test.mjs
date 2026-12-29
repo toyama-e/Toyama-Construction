@@ -95,5 +95,30 @@ test("groups only adjacent Flight scripts and preserves their payloads in order"
   assert.equal(groupFlightScripts(grouped), grouped);
   const self = { __next_f: [] };
   runInNewContext(grouped.slice(8, grouped.indexOf("</script>")), { self });
-  assert.deepEqual(structuredClone(self.__next_f), [[1, "日本語"], [1, "next"]]);
+  assert.deepEqual(structuredClone(self.__next_f), [
+    [1, "日本語"],
+    [1, "next"],
+  ]);
+});
+
+test("persists grouped Flight HTML and authorizes only the grouped script", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "toyama-flight-test-"));
+  try {
+    const page = join(dir, "index.html");
+    const first = 'self.__next_f.push([1,"first"])';
+    const second = 'self.__next_f.push([1,"second"])';
+    await writeFile(page, `<script>${first}</script><script>${second}</script>`);
+
+    await generateHeaders(dir);
+
+    const combined = `${first};${second}`;
+    assert.equal(await readFile(page, "utf8"), `<script>${combined}</script>`);
+    const headers = await readFile(join(dir, "_headers"), "utf8");
+    const hash = (source) => `'sha256-${createHash("sha256").update(source).digest("base64")}'`;
+    assert.ok(headers.includes(hash(combined)));
+    assert.ok(!headers.includes(hash(first)));
+    assert.ok(!headers.includes(hash(second)));
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 });
