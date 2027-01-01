@@ -8,25 +8,30 @@ export default function Hero() {
     >
       <div className="mx-auto max-w-7xl md:px-12">
         <div className="relative h-[min(100vw,500px)] overflow-hidden bg-gray-200 md:h-[600px]">
-          <div className="hero-photo-people absolute inset-0 z-10">
+          <picture className="hero-photo-people absolute inset-0 z-10">
+            <source
+              media="(max-width: 767px)"
+              srcSet="/images/president-director-truck-960x720.avif"
+            />
             <Image
               src="/images/president-director-truck-1600x1200.avif"
               alt="ダンプの前に立つ代表と役員"
               fill
-              priority
-              sizes="(min-width: 1280px) 1184px, 100vw"
+              loading="eager"
+              fetchPriority="high"
               className="object-cover object-center"
             />
-          </div>
-          <div className="hero-photo-office absolute inset-0">
+          </picture>
+          <picture className="hero-photo-office absolute inset-0">
+            <source media="(max-width: 767px)" srcSet="/images/company-exterior-960x720.avif" />
             <Image
               src="/images/company-exterior-1600x1200.avif"
+              fetchPriority="low"
               alt="株式会社外山建設の会社外観"
               fill
-              sizes="(min-width: 1280px) 1184px, 100vw"
               className="object-cover object-center"
             />
-          </div>
+          </picture>
           <div className="absolute inset-0 z-20 bg-gradient-to-t from-navy/90 via-navy/15 to-transparent" />
           <div className="animate-enter absolute inset-x-0 bottom-0 z-30 px-5 pb-7 text-white md:px-10 md:pb-10">
             <p className="mb-3 flex items-center gap-2 text-[10px] font-medium tracking-[0.18em] text-white/85 md:text-xs md:tracking-[0.2em]">
